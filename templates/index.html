@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shashwat Tripathi | Computer Vision Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #07090e;
+    --surface: #0c0f18;
+    --card: #0f1320;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --accent: #00d4ff;
+    --accent-dim: rgba(0, 212, 255, 0.12);
+    --amber: #f59e0b;
+    --text: #dde2ee;
+    --muted: #52596e;
+    --muted2: #8892a4;
+    --white: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 999;
+  }
+
+  .glow-a, .glow-b {
+    position: fixed; border-radius: 50%;
+    filter: blur(130px); pointer-events: none; z-index: 0;
+  }
+  .glow-a {
+    width: 700px; height: 500px;
+    background: radial-gradient(ellipse, rgba(0,212,255,0.10) 0%, transparent 70%);
+    top: -180px; left: -250px;
+    animation: ga 20s ease-in-out infinite alternate;
+  }
+  .glow-b {
+    width: 500px; height: 500px;
+    background: radial-gradient(ellipse, rgba(245,158,11,0.07) 0%, transparent 70%);
+    bottom: 0; right: -150px;
+    animation: gb 25s ease-in-out infinite alternate;
+  }
+  @keyframes ga { to { transform: translate(60px, 80px) scale(1.1); } }
+  @keyframes gb { to { transform: translate(-50px, -60px) scale(1.15); } }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(7,9,14,0.85);
+    backdrop-filter: blur(24px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1080px; margin: 0 auto; padding: 0 36px;
+    height: 52px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800; font-size: 20px; letter-spacing: 0.04em;
+    color: var(--white); text-transform: uppercase;
+  }
+  .nav-logo em { color: var(--accent); font-style: normal; }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    color: var(--muted); text-decoration: none;
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* LAYOUT */
+  .wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 36px; }
+
+  /* HERO */
+  .hero {
+    padding: 148px 0 80px;
+    display: grid; grid-template-columns: 1.1fr 0.9fr;
+    gap: 60px; align-items: start;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 22px;
+    opacity: 0; animation: up 0.5s 0.05s forwards;
+  }
+  .hero-eyebrow .dot {
+    width: 5px; height: 5px; border-radius: 50%; background: var(--accent);
+    box-shadow: 0 0 8px var(--accent); animation: blink 2s infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800; font-size: clamp(64px, 8vw, 112px);
+    line-height: 0.9; letter-spacing: -0.01em;
+    color: var(--white); text-transform: uppercase;
+    opacity: 0; animation: up 0.5s 0.12s forwards;
+  }
+  .hero h1 .outline {
+    display: block; color: transparent;
+    -webkit-text-stroke: 1.5px rgba(255,255,255,0.22);
+  }
+
+  .hero-role {
+    margin-top: 22px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600; font-size: 18px; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--muted2);
+    opacity: 0; animation: up 0.5s 0.2s forwards;
+  }
+
+  .hero-bio {
+    margin-top: 20px; font-size: 13px; color: var(--muted2);
+    line-height: 1.8; max-width: 460px;
+    opacity: 0; animation: up 0.5s 0.28s forwards;
+  }
+
+  .hero-meta {
+    margin-top: 16px; font-size: 11px; color: var(--muted);
+    display: flex; gap: 20px; flex-wrap: wrap;
+    opacity: 0; animation: up 0.5s 0.32s forwards;
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 6px; }
+
+  .hero-cta {
+    display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap;
+    opacity: 0; animation: up 0.5s 0.4s forwards;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 22px; border-radius: 2px;
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none; transition: all 0.22s; cursor: pointer;
+  }
+  .btn-solid {
+    background: var(--accent); color: #000; font-weight: 500;
+    border: 1px solid var(--accent);
+  }
+  .btn-solid:hover { background: transparent; color: var(--accent); box-shadow: 0 0 24px rgba(0,212,255,0.18); }
+  .btn-outline {
+    background: transparent; color: var(--text); border: 1px solid var(--border2);
+  }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.3); color: var(--white); }
+
+  /* TERMINAL */
+  .terminal-wrap { opacity: 0; animation: up 0.5s 0.22s forwards; }
+  .terminal {
+    background: var(--card); border: 1px solid var(--border2); border-radius: 6px;
+    overflow: hidden; box-shadow: 0 24px 80px rgba(0,0,0,0.55);
+  }
+  .t-bar {
+    background: rgba(255,255,255,0.025); border-bottom: 1px solid var(--border);
+    padding: 10px 16px; display: flex; align-items: center; gap: 8px;
+  }
+  .t-dots { display: flex; gap: 5px; }
+  .t-dots span { width: 9px; height: 9px; border-radius: 50%; }
+  .dr{background:#ff5f57;} .dy{background:#febc2e;} .dg{background:#28c840;}
+  .t-file { font-size: 10px; color: var(--muted); letter-spacing: 0.05em; margin-left: 6px; }
+  .t-body { padding: 18px 20px; font-family: 'DM Mono', monospace; font-size: 11.5px; line-height: 2; }
+  .l{display:block;} .p{color:var(--accent);} .c{color:#2d3a4a;} .k{color:#a78bfa;}
+  .v{color:var(--amber);} .s{color:#34d399;} .w{color:var(--white);}
+  .cursor{display:inline-block;width:7px;height:13px;background:var(--accent);vertical-align:middle;margin-left:2px;animation:blink 1.1s step-end infinite;}
+
+  /* SECTION */
+  .sec-label {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent); display: flex; align-items: center; gap: 14px;
+    margin-bottom: 28px;
+  }
+  .sec-label::after { content:''; flex:1; height:1px; background: var(--border); }
+
+  .sec-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800; font-size: clamp(38px, 5vw, 60px);
+    letter-spacing: -0.5px; line-height: 1; color: var(--white);
+    text-transform: uppercase; margin-bottom: 6px;
+  }
+  .sec-title span { color: var(--accent); }
+
+  /* STATS */
+  .stats-row {
+    display: grid; grid-template-columns: repeat(4,1fr);
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border); border-radius: 6px;
+    overflow: hidden; margin-bottom: 80px;
+  }
+  .stat-cell {
+    background: var(--card); padding: 28px 24px; text-align: center;
+    transition: background 0.2s;
+  }
+  .stat-cell:hover { background: #141828; }
+  .stat-n {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 52px; font-weight: 800; line-height: 1;
+    letter-spacing: -2px; color: var(--white);
+  }
+  .stat-n em { color: var(--accent); font-style: normal; font-size: 32px; }
+  .stat-l { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; margin-top: 6px; }
+
+  /* EXPERIENCE */
+  .exp-section { margin-bottom: 90px; }
+  .exp-list { display: flex; flex-direction: column; gap: 2px; margin-top: 44px; }
+
+  .exp-job {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 4px; overflow: hidden;
+  }
+  .exp-header {
+    display: grid; grid-template-columns: 1fr auto;
+    align-items: start; gap: 20px; padding: 28px 32px 0;
+  }
+  .exp-company {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800; font-size: 26px; color: var(--white);
+    text-transform: uppercase; letter-spacing: 0.02em; line-height: 1;
+  }
+  .exp-role {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px; font-weight: 600; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 0.08em; margin-top: 6px;
+  }
+  .exp-date {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    color: var(--muted); text-align: right; white-space: nowrap;
+    padding-top: 4px; letter-spacing: 0.05em;
+  }
+  .exp-loc { color: var(--muted); font-size: 10px; margin-top: 2px; }
+
+  .exp-body { padding: 14px 32px 28px; }
+  .exp-project-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px; font-weight: 700; color: var(--muted2);
+    text-transform: uppercase; letter-spacing: 0.1em;
+    margin-top: 22px; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .exp-project-title::before { content: '▸'; color: var(--accent); font-size: 10px; }
+
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    position: relative; padding-left: 18px; color: var(--muted2);
+    font-size: 12px; line-height: 1.75; margin-bottom: 6px;
+  }
+  .exp-bullets li::before { content:'–'; position:absolute; left:0; color:var(--accent); }
+  .exp-bullets li strong { color: var(--text); font-weight: 500; }
+
+  .exp-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--border); }
+  .etag {
+    font-size: 10px; padding: 4px 10px; border: 1px solid var(--border);
+    border-radius: 2px; color: var(--muted); text-transform: uppercase;
+    letter-spacing: 0.06em; transition: all 0.18s;
+  }
+  .exp-job:hover .etag { border-color: rgba(0,212,255,0.15); color: rgba(0,212,255,0.8); }
+
+  /* PROJECTS */
+  .proj-section { margin-bottom: 90px; }
+  .proj-grid {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border); border-radius: 6px;
+    overflow: hidden; margin-top: 44px;
+  }
+  .proj-card {
+    background: var(--card); padding: 30px;
+    transition: background 0.22s; position: relative; overflow: hidden;
+  }
+  .proj-card::after {
+    content:''; position:absolute; bottom:0; left:0; right:0; height:2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+  }
+  .proj-card:hover { background: #13182a; }
+  .proj-card:hover::after { transform: scaleX(1); }
+  .proj-idx { font-family:'Barlow Condensed',sans-serif; font-size:11px; font-weight:700; color:var(--muted); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:14px; }
+  .proj-name { font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:20px; color:var(--white); text-transform:uppercase; letter-spacing:0.02em; line-height:1.1; margin-bottom:12px; }
+  .proj-desc { font-size:11.5px; color:var(--muted2); line-height:1.75; }
+  .proj-date { margin-top:16px; font-size:10px; color:var(--muted); letter-spacing:0.05em; }
+
+  /* SKILLS */
+  .skills-section { margin-bottom: 90px; }
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(4,1fr);
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border); border-radius: 6px;
+    overflow: hidden; margin-top: 44px;
+  }
+  .skill-col { background: var(--card); padding: 26px; transition: background 0.2s; }
+  .skill-col:hover { background: #13182a; }
+  .skill-col-title {
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+    font-size: 13px; color: var(--accent); text-transform: uppercase;
+    letter-spacing: 0.12em; margin-bottom: 16px;
+  }
+  .skill-list { list-style: none; }
+  .skill-list li {
+    font-size: 12px; color: var(--muted2); padding: 5px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 8px;
+    transition: color 0.2s;
+  }
+  .skill-col:hover .skill-list li { color: var(--text); }
+  .skill-list li:last-child { border-bottom: none; }
+  .skill-list li::before { content:'·'; color: var(--accent); }
+
+  /* CONTACT */
+  .contact-section {
+    border-top: 1px solid var(--border); padding: 80px 0 100px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 0; margin-top: 32px; }
+  .cinfo-row {
+    display: flex; align-items: center; gap: 18px;
+    padding: 18px 0; border-bottom: 1px solid var(--border);
+  }
+  .cinfo-row:first-child { padding-top: 0; }
+  .cinfo-icon {
+    width: 34px; height: 34px; border-radius: 3px;
+    background: var(--accent-dim); border: 1px solid rgba(0,212,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; flex-shrink: 0;
+  }
+  .cinfo-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .cinfo-val { font-size: 13px; color: var(--text); }
+  .cinfo-val a { color: var(--text); text-decoration: none; transition: color 0.2s; }
+  .cinfo-val a:hover { color: var(--accent); }
+
+  .contact-right-box {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 6px; padding: 40px;
+  }
+  .contact-blurb { font-size: 12.5px; color: var(--muted2); line-height: 1.8; margin-bottom: 28px; }
+  .available-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(52,211,153,0.07); border: 1px solid rgba(52,211,153,0.2);
+    color: #34d399; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 7px 14px; border-radius: 2px; margin-bottom: 24px;
+  }
+  .available-badge .dot { width:5px; height:5px; border-radius:50%; background:#34d399; animation:blink 2s infinite; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border); padding: 22px 0;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 10px; color: var(--muted); letter-spacing: 0.06em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes up {
+    from { opacity:0; transform: translateY(18px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+  .reveal { opacity:0; transform: translateY(22px); transition: opacity 0.55s ease, transform 0.55s ease; }
+  .reveal.in { opacity:1; transform: translateY(0); }
+  .d1 { transition-delay: 0.08s; }
+  .d2 { transition-delay: 0.16s; }
+  .d3 { transition-delay: 0.24s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 100px; }
+    .stats-row { grid-template-columns: repeat(2,1fr); }
+    .proj-grid { grid-template-columns: 1fr 1fr; }
+    .skills-grid { grid-template-columns: repeat(2,1fr); }
+    .contact-section { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 560px) {
+    .proj-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .wrap { padding: 0 20px; }
+    .hero h1 { font-size: 64px; }
+    .exp-header { grid-template-columns: 1fr; }
+    .exp-date { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="glow-a"></div>
+<div class="glow-b"></div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Shashwat <em>T.</em></div>
+    <div class="nav-links">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="hero-eyebrow"><span class="dot"></span> Computer Vision Engineer</div>
+      <h1>Shash<br><span class="outline">wat</span></h1>
+      <div class="hero-role">CV · GPU Systems · Edge AI</div>
+      <p class="hero-bio">
+        I build and deploy production-grade computer vision systems — multimodal segmentation pipelines, embedded Jetson deployments, GPU inference infrastructure, and satellite imagery analytics.
+      </p>
+      <div class="hero-meta">
+        <span>📍 Pune, Maharashtra</span>
+        <span>✉ shashwat2110@gmail.com</span>
+        <span>📞 +91 840-891-7898</span>
+      </div>
+      <div class="hero-cta">
+        <a href="mailto:shashwat2110@gmail.com" class="btn btn-solid">Get in touch →</a>
+        <a href="https://github.com/Tstegen21" target="_blank" class="btn btn-outline">GitHub ↗</a>
+        <a href="https://linkedin.com/in/shashwatt99/" target="_blank" class="btn btn-outline">LinkedIn ↗</a>
+      </div>
+    </div>
+    <div class="terminal-wrap">
+      <div class="terminal">
+        <div class="t-bar">
+          <div class="t-dots"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div>
+          <span class="t-file">inference.py — gpu-node</span>
+        </div>
+        <div class="t-body">
+          <span class="l"><span class="p">❯ </span><span class="w">python inference.py --model car_damage</span></span>
+          <span class="l c"># TensorRT engine loading...</span>
+          <span class="l"><span class="k">device   </span><span class="w">:</span> <span class="s">"Jetson Xavier NX"</span></span>
+          <span class="l"><span class="k">precision</span><span class="w">:</span> <span class="v">FP16</span></span>
+          <span class="l"><span class="k">parts_cls</span><span class="w">:</span> <span class="v">30</span>  <span class="c">// mAP 57%</span></span>
+          <span class="l"><span class="k">dmg_cls  </span><span class="w">:</span> <span class="v">7</span>   <span class="c">// mAP 39%</span></span>
+          <span class="l"><span class="k">fps      </span><span class="w">:</span> <span class="s">30.0</span> <span class="c">✓ realtime</span></span>
+          <span class="l"><span class="k">latency  </span><span class="w">:</span> <span class="s">↓ 45%</span></span>
+          <span class="l c"># Serving via FastAPI...</span>
+          <span class="l"><span class="p">❯ </span><span class="cursor"></span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-row reveal">
+    <div class="stat-cell">
+      <div class="stat-n">57<em>%</em></div>
+      <div class="stat-l">Car Parts mAP</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-n">30<em>fps</em></div>
+      <div class="stat-l">Edge Inference</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-n">45<em>%</em></div>
+      <div class="stat-l">Latency Reduction</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-n">30<em>k</em></div>
+      <div class="stat-l">Augmented Images</div>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <section class="exp-section" id="experience">
+    <div class="sec-label reveal">Work Experience</div>
+    <h2 class="sec-title reveal">Where I've <span>worked</span></h2>
+
+    <div class="exp-list">
+
+      <!-- Clarion -->
+      <div class="exp-job reveal">
+        <div class="exp-header">
+          <div>
+            <div class="exp-company">Clarion Analytics</div>
+            <div class="exp-role">Sr. Deep Learning Consultant</div>
+          </div>
+          <div class="exp-date">Nov 2025 — Present<div class="exp-loc">Remote</div></div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-project-title">Car Parts & Damage Segmentation</div>
+          <ul class="exp-bullets">
+            <li>Curated and cleaned a high-noise 10K-image Roboflow dataset with strict quality filters and annotation consistency checks.</li>
+            <li>Engineered a custom <strong>COCO augmentation pipeline</strong> to address class imbalance — expanded dataset from 10K → 15K images with up to 10× minority-class oversampling.</li>
+            <li>Designed a custom <strong>transformer-based architecture</strong> for multi-class segmentation: 30 car-part classes (mAP 57%) and 7 damage classes (mAP 39%), outperforming U-Net baselines.</li>
+            <li>Trained and deployed the full pipeline into a production-ready UI with real-time inference and interactive inspection.</li>
+            <li>Built an <strong>authentication-enabled FastAPI backend</strong> supporting secure login and controlled model access.</li>
+            <li>Developed COCO-style post-processing utilities: mask refinement, class merging, and polygon correction to improve downstream evaluation accuracy.</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="etag">PyTorch</span><span class="etag">Transformer</span><span class="etag">FastAPI</span>
+            <span class="etag">COCO</span><span class="etag">Segmentation</span><span class="etag">GPU</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vasundharaa -->
+      <div class="exp-job reveal">
+        <div class="exp-header">
+          <div>
+            <div class="exp-company">Vasundharaa Geo Technologies</div>
+            <div class="exp-role">Computer Vision Engineer</div>
+          </div>
+          <div class="exp-date">Jul 2022 — Feb 2024<div class="exp-loc">Pune, Maharashtra</div></div>
+        </div>
+        <div class="exp-body">
+
+          <div class="exp-project-title">High-Performance GPU Computing</div>
+          <ul class="exp-bullets">
+            <li>Installed and configured CUDA & CuDNN for optimized GPU performance achieving real-time <strong>30 FPS</strong> inference.</li>
+            <li>Implemented remote sensing pipelines on satellite imagery using YOLO and ResNet50 — boosted detection performance by <strong>65%</strong>.</li>
+            <li>Built GPU-compatible inferencing scripts reducing pipeline latency by <strong>40–45%</strong>.</li>
+          </ul>
+
+          <div class="exp-project-title">Reusable CV & Segmentation Framework</div>
+          <ul class="exp-bullets">
+            <li>Implemented U-Net, ResNet50, and YOLOv8 as a reusable team framework for detection and segmentation tasks.</li>
+            <li>Processed satellite imagery with OpenCV, Pillow, GDAL, and Rasterio.</li>
+            <li>Parallelised preprocessing across CPU cores with multiprocessing — reduced latency by <strong>20%</strong> and produced training/test data patches.</li>
+            <li>Written in C++ and Python to tackle specific latency trade-offs; automated repetitive tasks via shell scripts.</li>
+          </ul>
+
+          <div class="exp-project-title">Blender Automation & Image Augmentation</div>
+          <ul class="exp-bullets">
+            <li>Automated rendering of <strong>200 ship models</strong> in Blender using Python with GPU acceleration — boosted team productivity by 40%, saving ~120 hours/month.</li>
+            <li>Authored an Albumentations augmentation script generating 14 variations per image, scaling dataset from <strong>5K → 30K</strong> high-quality images.</li>
+          </ul>
+
+          <div class="exp-project-title">Advanced Embedded AI — Jetson Xavier NX</div>
+          <ul class="exp-bullets">
+            <li>Deployed and optimized YOLOv7-tiny on <strong>Jetson Xavier NX</strong> for a 45% performance boost.</li>
+            <li>Executed model pruning and FP16 conversion scripts, increasing speed by 40%; wrote custom quantization scripts achieving 70% accuracy.</li>
+            <li>Built standalone inferencing scripts for detection, classification, segmentation, and OCR at <strong>30 FPS</strong>.</li>
+            <li>Packaged a full custom application with <strong>DeepStream and TensorRT</strong>, improving real-time inferencing by 70%.</li>
+            <li>Wrote custom C functions for object-distance measurement and bounding-box confidence/label overlay.</li>
+          </ul>
+
+          <div class="exp-project-title">Horizon Detection — Maritime Footage</div>
+          <ul class="exp-bullets">
+            <li>Researched and developed horizon-line detection in maritime video, separating sky and ocean regions.</li>
+            <li>Implemented <strong>Otsu thresholding</strong> for precise horizon coordinates; built real-time pipeline at <strong>25 FPS</strong>.</li>
+          </ul>
+
+          <div class="exp-project-title">Traffic Helmet & OCR — Pune Traffic Police</div>
+          <ul class="exp-bullets">
+            <li>Built two-stage pipeline: <strong>YOLOv8</strong> for helmet-violation detection and <strong>EasyOCR</strong> for license-plate extraction from urban Pune footage.</li>
+            <li>Optimized on NVIDIA HPC; packaged and deployed on <strong>Jetson Nano</strong>. Collaborated directly with Pune Traffic Police officers.</li>
+          </ul>
+
+          <div class="exp-tags">
+            <span class="etag">YOLO</span><span class="etag">TensorRT</span><span class="etag">DeepStream</span>
+            <span class="etag">Jetson</span><span class="etag">CUDA</span><span class="etag">OpenCV</span>
+            <span class="etag">C++</span><span class="etag">Blender</span><span class="etag">EasyOCR</span>
+            <span class="etag">Albumentations</span><span class="etag">GDAL</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="proj-section" id="projects">
+    <div class="sec-label reveal">Projects</div>
+    <h2 class="sec-title reveal">Side <span>work</span></h2>
+    <div class="proj-grid reveal">
+      <div class="proj-card">
+        <div class="proj-idx">Project / 01</div>
+        <div class="proj-name">Ship Detection & Maritime Surveillance</div>
+        <div class="proj-desc">Object detection and surveillance pipeline for maritime imagery, integrating horizon detection and ship classification for real-time monitoring.</div>
+        <div class="proj-date">Nov 2022 – Feb 2024 · Pune</div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-idx">Project / 02</div>
+        <div class="proj-name">Horizon Detection via Image Processing</div>
+        <div class="proj-desc">Evaluated pixel-based segmentation approaches and implemented Otsu thresholding for precise horizon coordinates at 25 FPS for downstream maritime CV tasks.</div>
+        <div class="proj-date">Oct 2022 – Nov 2023 · Pune</div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-idx">Project / 03</div>
+        <div class="proj-name">Image Augmentation Pipeline</div>
+        <div class="proj-desc">Standalone Albumentations script producing 14 variations per source image — scaled datasets from 5K to 30K images to support model training at scale.</div>
+        <div class="proj-date">Nov 2023 – Feb 2024 · Pune</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills-section" id="skills">
+    <div class="sec-label reveal">Capabilities</div>
+    <h2 class="sec-title reveal">Core <span>stack</span></h2>
+    <div class="skills-grid">
+      <div class="skill-col reveal">
+        <div class="skill-col-title">CV & Deep Learning</div>
+        <ul class="skill-list">
+          <li>PyTorch</li><li>OpenCV</li><li>YOLO (v7 / v8)</li>
+          <li>U-Net / ResNet50</li><li>Transformers</li><li>EasyOCR</li><li>Albumentations</li>
+        </ul>
+      </div>
+      <div class="skill-col reveal d1">
+        <div class="skill-col-title">GPU & Inference</div>
+        <ul class="skill-list">
+          <li>CUDA / CuDNN</li><li>TensorRT</li><li>DeepStream</li>
+          <li>FP16 / Quantization</li><li>Model Pruning</li><li>Jetson Xavier NX</li><li>Jetson Nano</li>
+        </ul>
+      </div>
+      <div class="skill-col reveal d2">
+        <div class="skill-col-title">Data & Remote Sensing</div>
+        <ul class="skill-list">
+          <li>GDAL / Rasterio</li><li>Pillow</li><li>Satellite Imagery</li>
+          <li>COCO Augmentation</li><li>Blender + Python</li><li>Multiprocessing</li>
+        </ul>
+      </div>
+      <div class="skill-col reveal d3">
+        <div class="skill-col-title">Languages & Infra</div>
+        <ul class="skill-list">
+          <li>Python</li><li>C++</li><li>Bash Scripting</li>
+          <li>FastAPI</li><li>AWS (Lambda · S3 · SageMaker)</li><li>Linux · Git</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="reveal">
+      <div class="sec-label">Contact</div>
+      <h2 class="sec-title" style="margin-bottom:0;">Let's <span>talk.</span></h2>
+      <div class="contact-info">
+        <div class="cinfo-row">
+          <div class="cinfo-icon">✉</div>
+          <div>
+            <div class="cinfo-lbl">Email</div>
+            <div class="cinfo-val"><a href="mailto:shashwat2110@gmail.com">shashwat2110@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="cinfo-row">
+          <div class="cinfo-icon">📞</div>
+          <div>
+            <div class="cinfo-lbl">Phone</div>
+            <div class="cinfo-val"><a href="tel:+918408917898">+91 840-891-7898</a></div>
+          </div>
+        </div>
+        <div class="cinfo-row">
+          <div class="cinfo-icon">⚙</div>
+          <div>
+            <div class="cinfo-lbl">GitHub</div>
+            <div class="cinfo-val"><a href="https://github.com/Tstegen21" target="_blank">github.com/Tstegen21</a></div>
+          </div>
+        </div>
+        <div class="cinfo-row">
+          <div class="cinfo-icon">🔗</div>
+          <div>
+            <div class="cinfo-lbl">LinkedIn</div>
+            <div class="cinfo-val"><a href="https://linkedin.com/in/shashwatt99/" target="_blank">linkedin.com/in/shashwatt99</a></div>
+          </div>
+        </div>
+        <div class="cinfo-row">
+          <div class="cinfo-icon">📍</div>
+          <div>
+            <div class="cinfo-lbl">Location</div>
+            <div class="cinfo-val">Pune, Maharashtra, India</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-right-box reveal d1">
+      <div class="available-badge"><span class="dot"></span> Open to opportunities</div>
+      <div class="sec-title" style="font-size:40px;margin-bottom:14px;">Open for<br><span>new roles.</span></div>
+      <p class="contact-blurb">Looking for Computer Vision, AI, and Backend engineering roles. Particularly interested in production systems — embedded deployment, GPU inference pipelines, and real-world impact at scale.</p>
+      <a href="mailto:shashwat2110@gmail.com" class="btn btn-solid" style="width:100%;justify-content:center;">Send me a message →</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2025 Shashwat Tripathi · Computer Vision Engineer</span>
+    <span>Pune, India</span>
+  </footer>
+
+</div>
+
+<script>
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.07 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
